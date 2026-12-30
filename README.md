@@ -15,7 +15,7 @@
 
 > Developed & Built by **Asad Rashid**
 
-[▶ Play instantly in your browser](https://ozrite.github.io/neon-serpent/play.html) · [⬇ Download the game](#download) · [📖 How to Play](#how-to-play)
+[⬇ Download the game](#download) · [▶ Play in browser (single HTML file)](https://github.com/ozrite/neon-serpent/releases/latest/download/NeonSerpent.html) · [📖 How to Play](#how-to-play)
 
 ![Neon Serpent main screen](screenshots/menu.png)
 
@@ -204,7 +204,7 @@ neon-serpent/
 ├── build/                # icon sources + generated .icns / .ico / .png
 ├── scripts/              # standalone, portable, icons, macOS app, CDP smoke tests
 ├── dist/                 # built apps & portable packages
-├── docs/                 # GitHub Pages showcase + playable demo
+├── docs/                 # design notes & local showcase files
 ├── screenshots/
 ├── package.json          # Electron + electron-builder config
 ├── run.py                # cross-platform Python launcher
