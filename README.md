@@ -204,7 +204,6 @@ neon-serpent/
 ├── build/                # icon sources + generated .icns / .ico / .png
 ├── scripts/              # standalone, portable, icons, macOS app, CDP smoke tests
 ├── dist/                 # built apps & portable packages
-├── docs/                 # design notes & local showcase files
 ├── screenshots/
 ├── package.json          # Electron + electron-builder config
 ├── run.py                # cross-platform Python launcher
