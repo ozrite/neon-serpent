@@ -1,0 +1,15 @@
+# Dependencies & local profile
+node_modules/
+.profile/
+
+# Generated Swift / electron-builder intermediates (large; rebuilt locally)
+build/macos/
+build/*.o
+build/*.swiftmodule
+dist/installers/
+
+# OS metadata & stray duplicate bundle
+.DS_Store
+Neon Serpent 2.app
+__pycache__/
+*.pyc

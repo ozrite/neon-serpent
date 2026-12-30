@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#05070f" />
+  <meta name="description" content="Neon Serpent — a chapter-driven neon snake odyssey. Developed and built by Asad Rashid." />
+  <title>Neon Serpent — by Asad Rashid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ ICON SPRITE ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 13a8 8 0 1 0 2-8.3L4 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1H10v-5.5h4V21h3.5a1 1 0 0 0 1-1V9.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.6-1.3 5.3-1.3 8 0 2.7-1.3 5.4-1.3 8 0v13c-2.6-1.3-5.3-1.3-8 0-2.7-1.3-5.4-1.3-8 0Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 5.5v13" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.3-1.1 2.3-2.2 0-1-.5-1.7-1.2-2.2-.5-.4-.8-.9-.8-1.6 0-1.1 1-2 2.2-2H17A4 4 0 0 0 21 9c0-3.3-4-6-9-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="10" r="1.25"/><circle cx="12" cy="7.4" r="1.25"/><circle cx="16" cy="9.6" r="1.25"/><circle cx="7.3" cy="14.6" r="1.25"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-8.6-9A4.7 4.7 0 0 1 12 6.6 4.7 4.7 0 0 1 20.6 11C19.2 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v4.5a5 5 0 0 1-10 0Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7 5.5H4.5v1.8A3.2 3.2 0 0 0 7.7 10.5M17 5.5h2.5v1.8a3.2 3.2 0 0 1-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 13.5V17m-3.5 3h7M9.5 20l.6-3h3.8l.6 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.7v6.1c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V5.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 4v8a7 7 0 0 0 14 0V4h-4v8a3 3 0 0 1-6 0V4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M5 8h4M15 8h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6Z"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.8L14.4 20 12 18.2 9.6 20 7.3 18.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="14.5" cy="10.5" r="1.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.2 2.8 7.4 8 8-5.2.6-7.4 2.8-8 8-.6-5.2-2.8-7.4-8-8 5.2-.6 7.4-2.8 8-8Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heartbeat" viewBox="0 0 24 24"><path d="M3 12h4l2-4 4 8 2-4h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow g1" aria-hidden="true"></div>
+  <div class="ambient-glow g2" aria-hidden="true"></div>
+
+  <div id="shell">
+    <!-- ============ TOOLBAR ============ -->
+    <header id="toolbar" class="toolbar">
+      <button class="brand" data-go="menu" title="Main menu">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="bm-dot d1"></span><span class="bm-dot d2"></span><span class="bm-dot d3"></span>
+        </span>
+        <span class="brand-text">
+          <strong>NEON SERPENT</strong>
+          <small>by Asad Rashid</small>
+        </span>
+      </button>
+
+      <nav class="toolbar-nav" aria-label="Main navigation">
+        <button class="nav-btn" data-go="menu"><svg class="ico"><use href="#i-home"/></svg><span>Play</span></button>
+        <button class="nav-btn" data-go="chapters"><svg class="ico"><use href="#i-grid"/></svg><span>Chapters</span></button>
+        <button class="nav-btn" data-modal="help"><svg class="ico"><use href="#i-book"/></svg><span>How to Play</span></button>
+      </nav>
+
+      <div class="toolbar-right">
+        <button class="tool-btn" id="btn-theme" title="Change visual theme">
+          <svg class="ico"><use href="#i-palette"/></svg>
+          <span class="tool-label" id="theme-label">Neon</span>
+        </button>
+        <button class="tool-btn" id="btn-sound" title="Toggle sound">
+          <svg class="ico" id="sound-icon"><use href="#i-sound"/></svg>
+        </button>
+        <button class="tool-btn" id="btn-fullscreen" title="Toggle fullscreen">
+          <svg class="ico"><use href="#i-expand"/></svg>
+        </button>
+        <button class="tool-btn avatar" id="btn-credits" title="Credits — Asad Rashid">AR</button>
+      </div>
+    </header>
+
+    <main id="screens">
+      <!-- ============ MAIN MENU ============ -->
+      <section id="screen-menu" class="screen is-active" data-screen="menu">
+        <div class="menu-hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> A NEON SNAKE ODYSSEY</div>
+            <h1 class="hero-title">
+              <span class="line-1">NEON</span>
+              <span class="line-2">SERPENT</span>
+            </h1>
+            <p class="hero-sub">Seven hand-crafted chapters. One insatiable legend. Slither through glowing grids, toxic gardens and quantum voids — and leave a trail of light behind you.</p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="btn-play">
+                <svg class="ico"><use href="#i-play"/></svg>
+                <span id="play-label">Play Chapter 1</span>
+              </button>
+              <button class="btn btn-ghost btn-lg" data-go="chapters">
+                <svg class="ico"><use href="#i-grid"/></svg>
+                <span>Chapter Select</span>
+              </button>
+            </div>
+
+            <div class="hero-credit">
+              <span class="credit-badge"><svg class="ico"><use href="#i-code"/></svg></span>
+              <span>Developed &amp; Built by <strong>Asad Rashid</strong></span>
+            </div>
+
+            <div class="hero-meta">
+              <span><svg class="ico"><use href="#i-heartbeat"/></svg> 60 FPS canvas engine</span>
+              <span><svg class="ico"><use href="#i-trophy"/></svg> <b id="meta-best">0</b> personal best</span>
+              <span><svg class="ico"><use href="#i-star"/></svg> <b id="meta-stars">0</b> / 21 stars</span>
+            </div>
+          </div>
+
+          <aside class="hero-card glass">
+            <div class="card-top">
+              <span class="card-kicker">NOW BOARDING</span>
+              <span class="card-tag" id="menu-chapter-tag">CH. 01</span>
+            </div>
+            <div class="mini-board">
+              <canvas id="mini-canvas" width="520" height="300"></canvas>
+              <span class="mini-board-scan" aria-hidden="true"></span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3 id="menu-chapter-name">Genesis Grid</h3>
+                <span class="mechanic-pill" id="menu-chapter-mechanic">Classic</span>
+              </div>
+              <p id="menu-chapter-desc">Where every legend begins. A clean grid, a hungry serpent, and your very first taste of neon.</p>
+              <div class="card-stats">
+                <div><b id="stat-best">0</b><span>Best score</span></div>
+                <div><b id="stat-chapters">1 / 7</b><span>Unlocked</span></div>
+                <div><b id="stat-target">8</b><span>Apples to win</span></div>
+              </div>
+              <button class="btn btn-soft btn-block" id="btn-continue">
+                <span>Continue campaign</span>
+                <svg class="ico"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="menu-footer">
+          <div class="key-hints">
+            <span class="hint"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+            <span class="hint"><kbd>Space</kbd> pause</span>
+            <span class="hint"><kbd>R</kbd> restart</span>
+            <span class="hint"><kbd>Esc</kbd> menu</span>
+          </div>
+          <div class="foot-credit">Neon Serpent v1.0 · © 2026 <strong>Asad Rashid</strong> · All rights reserved</div>
+        </footer>
+      </section>
+
+      <!-- ============ CHAPTERS ============ -->
+      <section id="screen-chapters" class="screen" data-screen="chapters">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse-dot"></span> THE CAMPAIGN</div>
+            <h2>Seven chapters. Seven ways to slither.</h2>
+            <p>Every chapter rewrites the rules — new hazards, new physics, new neon. Earn stars by surviving without a scratch, and unlock the next chapter with every victory.</p>
+          </div>
+          <div class="page-actions">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 44 44">
+                <circle class="pr-bg" cx="22" cy="22" r="18"/>
+                <circle class="pr-fg" id="campaign-ring" cx="22" cy="22" r="18"/>
+              </svg>
+              <div class="progress-ring-text"><b id="campaign-pct">0%</b><span>complete</span></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-reset-progress">Reset progress</button>
+          </div>
+        </div>
+
+        <div class="chapter-grid" id="chapter-grid"><!-- cards injected --></div>
+
+        <div class="page-foot">
+          <span><svg class="ico"><use href="#i-info"/></svg> Complete a chapter to unlock the next one.</span>
+          <span>Developed &amp; Built by <strong>Asad Rashid</strong></span>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="screen-game" class="screen" data-screen="game">
+        <div class="game-shell">
+          <div class="hud glass">
+            <div class="hud-chapter">
+              <span class="hud-icon" id="hud-icon">🌱</span>
+              <div class="hud-chapter-text">
+                <b id="hud-chapter">Genesis Grid</b>
+                <small id="hud-mechanic">Classic</small>
+              </div>
+            </div>
+
+            <div class="hud-stats">
+              <div class="hud-stat"><span>SCORE</span><b id="hud-score">0</b></div>
+              <div class="hud-stat"><span>BEST</span><b id="hud-best">0</b></div>
+              <div class="hud-stat"><span>COMBO</span><b id="hud-combo" class="combo">×1</b></div>
+              <div class="hud-stat"><span>LIVES</span><b id="hud-lives" class="lives">❤</b></div>
+            </div>
+
+            <div class="hud-progress">
+              <div class="bar"><i id="hud-bar" style="width:0%"></i><span class="bar-glow" id="hud-bar-glow" style="width:0%"></span></div>
+              <span id="hud-progress-text">0 / 8 apples</span>
+            </div>
+
+            <div class="hud-actions">
+              <button class="icon-btn" id="btn-pause" title="Pause (Space)"><svg class="ico" id="pause-icon"><use href="#i-pause"/></svg></button>
+              <button class="icon-btn" id="btn-restart" title="Restart (R)"><svg class="ico"><use href="#i-restart"/></svg></button>
+              <button class="icon-btn" id="btn-game-menu" title="Main menu (Esc)"><svg class="ico"><use href="#i-home"/></svg></button>
+            </div>
+          </div>
+
+          <div class="powerup-strip" id="powerup-strip"></div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <canvas id="game-canvas"></canvas>
+              <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+              <div class="stage-scan" aria-hidden="true"></div>
+              <div class="game-overlay" id="game-overlay"></div>
+            </div>
+          </div>
+
+          <div class="game-bar">
+            <div class="key-hints compact">
+              <span class="hint"><kbd>↑↓←→</kbd> / <kbd>WASD</kbd> steer</span>
+              <span class="hint"><kbd>Space</kbd> pause</span>
+              <span class="hint"><kbd>R</kbd> restart</span>
+              <span class="hint"><kbd>Esc</kbd> menu</span>
+            </div>
+            <div class="dpad" id="dpad" aria-label="Touch controls">
+              <button class="dpad-btn up" data-dir="up" aria-label="Up"><span>▲</span></button>
+              <button class="dpad-btn left" data-dir="left" aria-label="Left"><span>◀</span></button>
+              <button class="dpad-btn down" data-dir="down" aria-label="Down"><span>▼</span></button>
+              <button class="dpad-btn right" data-dir="right" aria-label="Right"><span>▶</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/menufx.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; width: 1024px; height: 1024px; background: transparent; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1430"/>
+      <stop offset="0.55" stop-color="#070c1d"/>
+      <stop offset="1" stop-color="#03050d"/>
+    </linearGradient>
+    <linearGradient id="snake" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3dff9e"/>
+      <stop offset="0.55" stop-color="#21e0c8"/>
+      <stop offset="1" stop-color="#21c8ff"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9dffe0"/>
+      <stop offset="1" stop-color="#26c9ff"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3dff9e" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#3dff9e" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#3dff9e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#21c8ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#21c8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="apple" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffb3c0"/>
+      <stop offset="0.45" stop-color="#ff4d6d"/>
+      <stop offset="1" stop-color="#9c0f2e"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="snakeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="appleGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#7ea6ff" stroke-opacity="0.09" stroke-width="2"/>
+    </pattern>
+    <clipPath id="round">
+      <rect x="0" y="0" width="1024" height="1024" rx="224" ry="224"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#grid)"/>
+    <circle cx="140" cy="120" r="430" fill="url(#glowG)"/>
+    <circle cx="930" cy="880" r="420" fill="url(#glowB)"/>
+
+    <!-- snake trail -->
+    <path d="M 258 792 C 258 650 310 580 434 580 L 566 580 C 690 580 744 516 744 424 C 744 330 676 286 556 286 L 434 286 C 340 286 300 236 300 174"
+          fill="none" stroke="#3dff9e" stroke-opacity="0.35" stroke-width="152" stroke-linecap="round" filter="url(#soft)"/>
+    <path d="M 258 792 C 258 650 310 580 434 580 L 566 580 C 690 580 744 516 744 424 C 744 330 676 286 556 286 L 434 286 C 340 286 300 236 300 174"
+          fill="none" stroke="url(#snake)" stroke-width="122" stroke-linecap="round" stroke-linejoin="round" filter="url(#snakeGlow)"/>
+    <path d="M 258 792 C 258 650 310 580 434 580 L 566 580 C 690 580 744 516 744 424 C 744 330 676 286 556 286 L 434 286 C 340 286 300 236 300 174"
+          fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10,-14)"/>
+
+    <!-- scale dots -->
+    <g fill="#03110d" opacity="0.22">
+      <circle cx="334" cy="700" r="15"/><circle cx="334" cy="620" r="15"/>
+      <circle cx="500" cy="580" r="15"/><circle cx="634" cy="580" r="15"/>
+      <circle cx="744" cy="500" r="15"/><circle cx="712" cy="360" r="15"/>
+      <circle cx="556" cy="286" r="15"/><circle cx="420" cy="286" r="15"/>
+      <circle cx="306" cy="232" r="15"/>
+    </g>
+
+    <!-- head -->
+    <g filter="url(#snakeGlow)">
+      <circle cx="300" cy="174" r="92" fill="url(#head)"/>
+      <circle cx="266" cy="146" r="24" fill="#04120c"/>
+      <circle cx="346" cy="146" r="24" fill="#04120c"/>
+      <circle cx="272" cy="138" r="12" fill="#f2fffa"/>
+      <circle cx="352" cy="138" r="12" fill="#f2fffa"/>
+      <circle cx="278" cy="142" r="6" fill="#051018"/>
+      <circle cx="358" cy="142" r="6" fill="#051018"/>
+    </g>
+    <!-- tongue -->
+    <path d="M 300 82 L 300 46 M 300 46 L 282 30 M 300 46 L 318 30" fill="none" stroke="#ff5c8a" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- apple -->
+    <g filter="url(#appleGlow)">
+      <circle cx="790" cy="214" r="86" fill="url(#apple)"/>
+      <ellipse cx="760" cy="180" rx="30" ry="14" fill="#ffd7de" opacity="0.5" transform="rotate(-28 760 180)"/>
+      <path d="M 790 132 C 800 96 830 84 852 90 C 846 118 824 134 790 132 Z" fill="#4dff9b"/>
+      <path d="M 790 138 L 790 112" stroke="#7a4a2c" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- corner shine -->
+    <path d="M 0 0 H 1024 V 260 C 720 40 300 40 0 260 Z" fill="#ffffff" opacity="0.035"/>
+    <rect x="2" y="2" width="1020" height="1020" rx="222" fill="none" stroke="#8fb6ff" stroke-opacity="0.22" stroke-width="4"/>
+  </g>
+</svg>
+</body>
+</html>
